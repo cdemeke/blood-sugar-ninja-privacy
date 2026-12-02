@@ -51,7 +51,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
 
-  <link rel="stylesheet" href="styles.css?v=20261007">
+  <link rel="stylesheet" href="styles.css?v=20261202">
   <script>document.documentElement.classList.replace("no-js", "js");</script>
 </head>
 <body>
@@ -98,15 +98,67 @@
           <p class="hero-note">For play and reflection. Always use your CGM or meter for care decisions.</p>
         </div>
 
-        <!-- Illustration stage: seeded with the app's mascot until the
-             commissioned isometric dojo scene replaces it. -->
-        <div class="hero-stage reveal" aria-hidden="true">
-          <span class="tile tile-1"></span>
-          <span class="tile tile-2"></span>
-          <div class="hero-ninja sprite" data-sprite="hero" style="background-image: url(assets/anim/waiting-sheet.png)"></div>
-          <span class="chip chip--guess">What's it doing right now?</span>
-          <span class="chip chip--reading"><span class="dot"></span>112 · steady</span>
-          <span class="chip chip--feeling">a little shaky</span>
+        <!-- Prominent hero promo video showcase -->
+        <div class="hero-video-stage reveal">
+          <span class="tile tile-1" aria-hidden="true"></span>
+          <span class="tile tile-2" aria-hidden="true"></span>
+          <div class="hero-video-frame" data-hero-video-wrap>
+            <video
+              class="hero-video"
+              data-hero-video
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              poster="assets/promo-poster.jpg"
+              aria-label="Blood Sugar Ninja 45-second product preview video"
+            >
+              <source src="assets/promo-video.mp4" type="video/mp4">
+            </video>
+
+            <div class="hero-video-controls">
+              <button
+                type="button"
+                class="video-sound-btn"
+                data-video-sound
+                aria-label="Turn sound on"
+                aria-pressed="false"
+              >
+                <svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"></polygon>
+                  <line x1="23" y1="9" x2="17" y2="15"></line>
+                  <line x1="17" y1="9" x2="23" y2="15"></line>
+                </svg>
+                <svg class="icon-unmuted" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                </svg>
+                <span data-video-sound-label>Tap for sound</span>
+              </button>
+
+              <button
+                type="button"
+                class="video-play-btn"
+                data-video-play
+                aria-label="Pause video"
+                aria-pressed="true"
+              >
+                <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                  <rect x="6" y="4" width="4.5" height="16" rx="1.5"></rect>
+                  <rect x="13.5" y="4" width="4.5" height="16" rx="1.5"></rect>
+                </svg>
+                <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                  <path d="M7 4.8c0-1 1.1-1.6 2-1.1l11.2 7.2c.8.5.8 1.7 0 2.2L9 20.3c-.9.5-2-.1-2-1.1V4.8z"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="hero-video-progress" aria-hidden="true">
+              <span class="hero-video-progress-fill" data-video-progress></span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -260,7 +312,7 @@
     </div>
   </footer>
 
-  <script src="script.js?v=20261007"></script>
+  <script src="script.js?v=20261202"></script>
   <script src="website-analytics.js?v=20261024" defer></script>
 </body>
 </html>
