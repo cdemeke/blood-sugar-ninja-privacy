@@ -64,41 +64,108 @@ function makeSprite(el) {
   return { set, sweep };
 }
 
-// Hero idle: sweep ≈1s per direction (the app's 49 frames at 20ms),
-// then dwell 2–8s, repeat — but only while the ninja is on screen and
-// the tab is visible. A tap replays it immediately, like the app's.
-const hero = document.querySelector('[data-sprite="hero"]');
-if (hero) {
-  const sprite = makeSprite(hero);
-  let onScreen = false;
-  let poke = null;
+// ---------------------------------------------------------------
+// Hero promo video — muted autoplay with one-tap sound & play/pause.
+// Respects prefers-reduced-motion (stays paused on poster until tapped)
+// and pauses automatically when scrolled out of view.
+// ---------------------------------------------------------------
+const heroVideo = document.querySelector("[data-hero-video]");
+if (heroVideo) {
+  const soundBtn = document.querySelector("[data-video-sound]");
+  const soundLabel = document.querySelector("[data-video-sound-label]");
+  const playBtn = document.querySelector("[data-video-play]");
+  const progressFill = document.querySelector("[data-video-progress]");
+
+  let userPaused = false;
+  let hasUnmutedOnce = false;
+
+  const syncUi = () => {
+    const isMuted = heroVideo.muted;
+    const isPaused = heroVideo.paused;
+    if (soundBtn) {
+      soundBtn.classList.toggle("is-unmuted", !isMuted);
+      soundBtn.setAttribute("aria-pressed", String(!isMuted));
+      soundBtn.setAttribute("aria-label", isMuted ? "Turn sound on" : "Mute video");
+    }
+    if (soundLabel) {
+      soundLabel.textContent = isMuted ? "Tap for sound" : "Sound on";
+    }
+    if (playBtn) {
+      playBtn.classList.toggle("is-paused", isPaused);
+      playBtn.setAttribute("aria-pressed", String(!isPaused));
+      playBtn.setAttribute("aria-label", isPaused ? "Play video" : "Pause video");
+    }
+  };
+
+  if (reduceMotion.matches) {
+    heroVideo.removeAttribute("autoplay");
+    heroVideo.pause();
+    userPaused = true;
+  } else {
+    heroVideo.play().catch(() => {
+      syncUi();
+    });
+  }
+  syncUi();
+
+  const toggleSound = () => {
+    if (heroVideo.muted) {
+      heroVideo.muted = false;
+      if (!hasUnmutedOnce && heroVideo.currentTime > 2) {
+        heroVideo.currentTime = 0;
+      }
+      hasUnmutedOnce = true;
+      userPaused = false;
+      heroVideo.play().catch(() => {});
+    } else {
+      heroVideo.muted = true;
+    }
+    syncUi();
+  };
+
+  const togglePlay = () => {
+    if (heroVideo.paused) {
+      userPaused = false;
+      heroVideo.play().catch(() => {});
+    } else {
+      userPaused = true;
+      heroVideo.pause();
+    }
+    syncUi();
+  };
+
+  if (soundBtn) soundBtn.addEventListener("click", toggleSound);
+  if (playBtn) playBtn.addEventListener("click", togglePlay);
+  heroVideo.addEventListener("click", () => {
+    if (heroVideo.muted && !heroVideo.paused) {
+      toggleSound();
+    } else {
+      togglePlay();
+    }
+  });
+
+  heroVideo.addEventListener("play", syncUi);
+  heroVideo.addEventListener("pause", syncUi);
+  heroVideo.addEventListener("volumechange", syncUi);
+  heroVideo.addEventListener("timeupdate", () => {
+    if (progressFill && heroVideo.duration > 0) {
+      const pct = Math.min(100, (heroVideo.currentTime / heroVideo.duration) * 100);
+      progressFill.style.width = `${pct}%`;
+    }
+  });
 
   new IntersectionObserver(
     (entries) => {
-      onScreen = entries[0].isIntersecting;
+      if (entries[0].isIntersecting) {
+        if (!userPaused && !reduceMotion.matches) {
+          heroVideo.play().catch(() => {});
+        }
+      } else if (!heroVideo.paused) {
+        heroVideo.pause();
+      }
     },
     { threshold: 0.2 }
-  ).observe(hero);
-
-  hero.addEventListener("click", () => {
-    if (poke) poke();
-  });
-
-  (async () => {
-    for (;;) {
-      if (reduceMotion.matches || !onScreen || document.hidden) {
-        sprite.set(0);
-        await sleep(400);
-        continue;
-      }
-      await sprite.sweep(75);
-      await new Promise((resolve) => {
-        poke = resolve;
-        setTimeout(resolve, 2000 + Math.random() * 6000);
-      });
-      poke = null;
-    }
-  })();
+  ).observe(heroVideo);
 }
 
 // Celebrate: plays once when the closing band scrolls into view, and
