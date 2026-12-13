@@ -284,6 +284,7 @@ body.home-page main {
 
 .hero--home {
   width: 100%;
+  max-width: 1200px;
   padding-block: clamp(1.75rem, 3.5vw, 3rem) clamp(2.25rem, 4.5vw, 3.5rem);
 }
 
@@ -292,6 +293,11 @@ body.home-page main {
   grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
   gap: clamp(2.5rem, 6vw, 5rem);
   align-items: center;
+}
+
+.hero--home .hero-grid {
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: clamp(2rem, 4.5vw, 3.75rem);
 }
 
 .hero h1 {
@@ -383,6 +389,8 @@ body.home-page main {
   position: relative;
   display: grid;
   place-items: center;
+  min-width: 0;
+  max-width: 100%;
   padding-block: 0.5rem;
 }
 
@@ -394,28 +402,29 @@ body.home-page main {
 }
 
 .hero-video-stage .tile-1 {
-  width: min(86%, 400px);
+  width: min(72%, 340px);
   aspect-ratio: 1;
   background: var(--sage-soft);
-  bottom: 2%;
+  bottom: -6%;
+  left: 6%;
 }
 
 .hero-video-stage .tile-2 {
-  width: min(62%, 290px);
+  width: min(50%, 240px);
   aspect-ratio: 1;
   background: var(--slate-soft);
-  top: 6%;
-  right: 2%;
+  top: -6%;
+  right: 4%;
 }
 
 .hero-video-frame {
   position: relative;
   z-index: 2;
-  width: min(100%, 348px);
-  aspect-ratio: 9 / 16;
-  border-radius: 32px;
+  width: min(100%, 640px);
+  aspect-ratio: 16 / 9;
+  border-radius: 26px;
   overflow: hidden;
-  background: #f7f0db;
+  background: var(--cream);
   border: 3px solid var(--ink);
   box-shadow:
     0 12px 0 rgba(24, 21, 15, 0.14),
@@ -432,9 +441,9 @@ body.home-page main {
 
 .hero-video-controls {
   position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 16px;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -985,9 +994,10 @@ body.home-page main {
 
 @media (max-width: 880px) {
   .hero-grid,
+  .hero--home .hero-grid,
   .how-grid,
   .features-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .hero-video-stage {
@@ -995,7 +1005,9 @@ body.home-page main {
   }
 
   .hero-video-frame {
-    width: min(86vw, 330px);
+    width: 100%;
+    max-width: 100%;
+    border-radius: 20px;
   }
 
   .how {
