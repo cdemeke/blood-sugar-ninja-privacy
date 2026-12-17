@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Blood Sugar Ninja — Free Glucose Guessing Game for iOS</title>
+  <title>Blood Sugar Ninja — Free Glucose Guessing Game for iOS and Android</title>
   <meta name="description" content="A free glucose guessing game for teens and adults. Notice how you feel, compare your guess with your CGM reading, and explore your patterns.">
 
   <link rel="canonical" href="https://bloodsugarninjaapp.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Blood Sugar Ninja">
-  <meta property="og:title" content="Blood Sugar Ninja — Free Glucose Guessing Game for iOS">
+  <meta property="og:title" content="Blood Sugar Ninja — Free Glucose Guessing Game for iOS and Android">
   <meta property="og:description" content="A free glucose guessing game for teens and adults. Pause, notice, guess, and compare with your CGM reading.">
   <meta property="og:url" content="https://bloodsugarninjaapp.com/">
   <meta property="og:image" content="https://bloodsugarninjaapp.com/assets/ninja-hero.png">
@@ -17,7 +17,7 @@
   <meta property="og:image:width" content="560">
   <meta property="og:image:height" content="560">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Blood Sugar Ninja — Free Glucose Guessing Game for iOS">
+  <meta name="twitter:title" content="Blood Sugar Ninja — Free Glucose Guessing Game for iOS and Android">
   <meta name="twitter:description" content="A free glucose guessing game for teens and adults. Pause, notice, guess, and compare with your CGM reading.">
   <meta name="twitter:image" content="https://bloodsugarninjaapp.com/assets/ninja-hero.png">
   <meta name="twitter:image:alt" content="The friendly Blood Sugar Ninja mascot">
@@ -37,7 +37,7 @@
         "@type": "WebPage",
         "@id": "https://bloodsugarninjaapp.com/#webpage",
         "url": "https://bloodsugarninjaapp.com/",
-        "name": "Blood Sugar Ninja — Free Glucose Guessing Game for iOS",
+        "name": "Blood Sugar Ninja — Free Glucose Guessing Game for iOS and Android",
         "description": "A free glucose guessing game for teens and adults. Notice how you feel, compare your guess with your CGM reading, and explore your patterns.",
         "isPartOf": { "@id": "https://bloodsugarninjaapp.com/#website" },
         "inLanguage": "en"
@@ -46,158 +46,141 @@
   }
   </script>
 
-  <meta name="theme-color" content="#f5efe3">
+  <meta name="theme-color" content="#070809">
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
-  <link rel="stylesheet" href="styles.css?v=20261213">
-  <script>document.documentElement.classList.replace("no-js", "js");</script>
+  <link rel="preload" href="assets/dojo.webp" as="image">
+  <link rel="stylesheet" href="home.css">
+  <script src="home.js" defer></script>
+  <script src="website-analytics.js?v=20261024" defer></script>
 </head>
-<body class="home-page">
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-header">
-    <nav class="nav container" aria-label="Main">
-      <a class="brand" href="/">
-        <img src="assets/favicon.png" alt="" width="34" height="34">
-        Blood Sugar Ninja
-      </a>
-      <div class="nav-links">
-        <a href="about.html">How it works</a>
-        <a class="nav-link--desktop" href="about.html#features">What's inside</a>
-        <a class="nav-link--desktop" href="about.html#why">Why it exists</a>
-        <a class="nav-link--desktop" href="support.html">Support</a>
-      </div>
-      <a class="nav-cta" href="/#availability" data-app-store>Coming soon</a>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <nav class="top wrap" aria-label="Main">
+      <a class="logo" href="#main"><img src="assets/ninja-avatar.png" alt="">Blood Sugar Ninja</a>
+      <button class="cta" aria-haspopup="dialog">Get the game</button>
     </nav>
   </header>
 
   <main id="main">
+    <div class="art" aria-hidden="true"></div>
+    <div class="pitch">
+      <h1>Guess your <span>glucose.</span></h1>
+      <p>How close can you get? Play with your CGM or try Demo Mode.</p>
+    </div>
 
-    <!-- ============ Hero (above-the-fold: copy left, promo video right) ============ -->
-    <section class="hero hero--home container" id="availability">
-      <div class="hero-grid">
-        <div class="reveal">
-          <p class="eyebrow">Coming soon</p>
-          <h1>Notice feelings. <em>Find patterns.</em></h1>
-          <p class="lede">
-            Blood Sugar Ninja is a free glucose guessing game for teens and adults.
-            Notice how you feel, make a guess, and compare it with your CGM
-            reading. Explore patterns in your own saved observations.
-          </p>
-          <div class="hero-ctas">
-            <a class="appstore-badge" href="/#availability" data-app-store>
-              <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.56-1.701"/></svg>
-              <span>
-                <span class="small">Coming soon to the</span>
-                <span class="big">App Store</span>
-              </span>
-            </a>
-            <a class="text-link" href="about.html">See how it works</a>
-          </div>
-          <p class="hero-note">Free · For play and reflection — always use your CGM or meter for care decisions.</p>
-        </div>
-
-        <!-- Prominent hero promo video showcase -->
-        <div class="hero-video-stage reveal">
-          <span class="tile tile-1" aria-hidden="true"></span>
-          <span class="tile tile-2" aria-hidden="true"></span>
-          <div class="hero-video-frame" data-hero-video-wrap>
-            <video
-              class="hero-video"
-              data-hero-video
-              autoplay
-              muted
-              loop
-              playsinline
-              preload="metadata"
-              poster="assets/promo-poster.jpg?v=20261213"
-              aria-label="Blood Sugar Ninja 39-second product preview video"
-            >
-              <source src="assets/promo-video.mp4?v=20261213" type="video/mp4">
-            </video>
-
-            <div class="hero-video-controls">
-              <button
-                type="button"
-                class="video-sound-btn"
-                data-video-sound
-                aria-label="Turn sound on"
-                aria-pressed="false"
-              >
-                <svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"></polygon>
-                  <line x1="23" y1="9" x2="17" y2="15"></line>
-                  <line x1="17" y1="9" x2="23" y2="15"></line>
-                </svg>
-                <svg class="icon-unmuted" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"></polygon>
-                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-                </svg>
-                <span data-video-sound-label>Tap for sound</span>
-              </button>
-
-              <button
-                type="button"
-                class="video-play-btn"
-                data-video-play
-                aria-label="Pause video"
-                aria-pressed="true"
-              >
-                <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-                  <rect x="6" y="4" width="4.5" height="16" rx="1.5"></rect>
-                  <rect x="13.5" y="4" width="4.5" height="16" rx="1.5"></rect>
-                </svg>
-                <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-                  <path d="M7 4.8c0-1 1.1-1.6 2-1.1l11.2 7.2c.8.5.8 1.7 0 2.2L9 20.3c-.9.5-2-.1-2-1.1V4.8z"></path>
-                </svg>
-              </button>
-            </div>
-
-            <div class="hero-video-progress" aria-hidden="true">
-              <span class="hero-video-progress-fill" data-video-progress></span>
-            </div>
+    <section class="screens" aria-label="Explore the game screens" aria-roledescription="carousel">
+      <div class="reel">
+          <button class="phone" aria-label="Start" aria-pressed="false" tabindex="-1" style="--step: -2; --distance: 2" data-edge>
+            <img src="assets/screens/01-home.jpg" width="621" height="1350" draggable="false" alt="Try Demo Mode with sample readings.">
+          </button>
+          <button class="phone" aria-label="Guess" aria-pressed="false" tabindex="-1" style="--step: -1; --distance: 1">
+            <img src="assets/screens/02-hard-guess.jpg" width="621" height="1350" draggable="false" alt="Choose a category, a range or a number.">
+          </button>
+          <button class="phone" aria-label="Reveal" aria-pressed="true" tabindex="0" style="--step: 0; --distance: 0">
+            <img src="assets/screens/03-reveal.jpg" width="621" height="1350" draggable="false" alt="Only your guess gets a score.">
+          </button>
+          <button class="phone" aria-label="Belts" aria-pressed="false" tabindex="-1" style="--step: 1; --distance: 1">
+            <img src="assets/screens/04-belt-journey.jpg" width="621" height="1350" draggable="false" alt="Earn points toward your next belt.">
+          </button>
+          <button class="phone" aria-label="Insights" aria-pressed="false" tabindex="-1" style="--step: 2; --distance: 2" data-edge>
+            <img src="assets/screens/05-insights-dark.jpg" width="621" height="1350" draggable="false" alt="See which feelings and guesses repeat.">
+          </button>
+      </div>
+      <div class="tour-nav" hidden>
+        <button class="before" aria-label="Previous screen">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>
+        </button>
+        <div>
+          <h2 aria-live="polite">Reveal</h2>
+          <div class="dots">
+              <button aria-label="Show Start" aria-current="false"></button>
+              <button aria-label="Show Guess" aria-current="false"></button>
+              <button aria-label="Show Reveal" aria-current="true"></button>
+              <button aria-label="Show Belts" aria-current="false"></button>
+              <button aria-label="Show Insights" aria-current="false"></button>
           </div>
         </div>
+        <button class="after" aria-label="Next screen">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
       </div>
     </section>
 
-  </main>
+    <div class="install" id="availability">
+      <div class="stores">
+        <a class="badge apple" href="#release" data-store="apple"><img src="assets/stores/apple.png" alt="Download on the App Store"></a>
+        <a class="badge play" href="#release" data-store="play"><img src="assets/stores/play.png" alt="Get it on Google Play"></a>
+        <button data-scan aria-haspopup="dialog" aria-label="Scan with your phone" title="Scan with your phone" hidden>
+          <svg viewBox="0 0 21 21" aria-hidden="true"><path d="M2 2h6v6H2zM13 2h6v6h-6zM2 13h6v6H2zM12 12h3v3h-3zM19 11v5m0 3h-4m-4 0h2"/></svg>
+        </button>
+      </div>
+      <small>Free body awareness game &nbsp;·&nbsp; Ages 16+</small>
+      <p id="release">Check the App Store or Google Play for US availability.</p>
+    </div>
 
-  <footer class="site-footer site-footer--compact">
-    <div class="container">
-      <div class="footer-row">
-        <a class="brand" href="/">
-          <img src="assets/favicon.png" alt="" width="34" height="34">
-          Blood Sugar Ninja
-        </a>
-        <div class="footer-links">
-          <a href="about.html">How it works</a>
-          <a href="privacy.html">Privacy</a>
-          <a href="support.html">Support</a>
-          <button type="button" data-website-analytics hidden style="font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer">Website analytics</button>
-          <a href="mailto:support@bloodsugarninjaapp.com">Email us</a>
+    <section id="preview" class="film" aria-label="Game video">
+      <div class="player">
+        <video playsinline muted controls preload="metadata" poster="assets/promo-poster.jpg?v=afterglow"
+          src="assets/promo-video.mp4?v=afterglow" aria-label="A sample round of Blood Sugar Ninja" aria-describedby="transcript">
+          <a href="assets/promo-video.mp4?v=afterglow">Watch video</a>
+        </video>
+        <button class="center-play" aria-label="Play video" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4v16l14-8z"/></svg>
+        </button>
+        <div class="media-bar" hidden>
+          <button data-play aria-label="Play video">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path class="off" fill="currentColor" d="M6 4v16l14-8z"/><path class="on" stroke-width="4" d="M8 4v16M16 4v16"/></svg>
+          </button>
+          <input type="range" aria-label="Seek video" min="0" step=".1" value="0" disabled>
+          <button data-sound aria-label="Turn sound on">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="off" d="M16 9l6 6m0-6-6 6"/><path class="on" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg>
+          </button>
+          <button class="expand" aria-label="Full screen">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>
+          </button>
         </div>
       </div>
-      <p class="fineprint">
-        Blood Sugar Ninja is a game for building body awareness. It is not a
-        tool for medical decisions and provides no medical advice, glucose alarms, or treatment
-        guidance. Never make insulin or treatment decisions from a guess —
-        always use your actual CGM or meter and follow your care team's
-        instructions.
-      </p>
-      <p class="fineprint">
-        Dexcom and Dexcom Share are trademarks of Dexcom, Inc. Blood Sugar
-        Ninja is an independent project and is not affiliated with, endorsed
-        by, or sponsored by Dexcom or Abbott. FreeStyle Libre and LibreLinkUp are trademarks of Abbott. Apple, the Apple logo, and App Store are
-        trademarks of Apple Inc.
-      </p>
-      <p class="fineprint">© <span data-year>2026</span> Blood Sugar Ninja.</p>
+      <p class="sr" id="transcript">In this sample round, tag how you feel, then guess a category, range or exact number. Compare with the reading and review your past guesses. The game scores your guesses, never your glucose. Instrumental music only.</p>
+    </section>
+  </main>
+
+  <aside class="bridge wrap" aria-label="Ways to play">
+    <p><b>Play with your CGM or try Demo Mode.</b><br>
+      Try sample readings or connect your own compatible Dexcom Share account. On iPhone, you can also use LibreLinkUp.
+      Your health observations stay on your phone.</p>
+    <div class="stores">
+        <a class="badge apple" href="#release" data-store="apple"><img src="assets/stores/apple.png" alt="Download on the App Store"></a>
+        <a class="badge play" href="#release" data-store="play"><img src="assets/stores/play.png" alt="Get it on Google Play"></a>
     </div>
+  </aside>
+  <footer class="legal wrap">
+    <p><b>For play and reflection only.</b> Blood Sugar Ninja is a body awareness game.
+      It is not a medical device, diagnostic tool or glucose alarm and provides no medical advice.
+      Never delay a needed glucose check or make insulin or treatment decisions from a guess.
+      Always use your actual CGM or meter and follow your care team’s instructions.</p>
+    <p>Blood Sugar Ninja is independent and is not affiliated with, endorsed by, or sponsored by Dexcom or Abbott.
+      Dexcom and Dexcom Share are trademarks of Dexcom, Inc. FreeStyle Libre and LibreLinkUp are trademarks of Abbott.
+      Apple, the Apple logo and App Store are trademarks of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+    <p>US · iOS 17+ and Android 8+ · Ages 16+ (17+ on older iOS)</p>
+    <nav aria-label="Footer">
+      <span>© 2026 Blood Sugar Ninja</span>
+      <a href="about.html">How it works</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="support.html">Support</a>
+      <a href="mailto:support@bloodsugarninjaapp.com">Email us</a>
+      <button type="button" data-website-analytics hidden>Website analytics</button>
+    </nav>
   </footer>
 
-  <script src="script.js?v=20261213"></script>
-  <script src="website-analytics.js?v=20261024" defer></script>
+  <dialog aria-labelledby="store-title">
+    <form method="dialog"><button class="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form>
+    <h2 id="store-title">Get the game</h2>
+    <p class="status"></p>
+    <div class="codes"></div>
+    <div class="stores"></div>
+  </dialog>
 </body>
 </html>

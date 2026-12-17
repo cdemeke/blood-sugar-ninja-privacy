@@ -37,7 +37,7 @@
         <a class="nav-link--desktop" href="about.html#why">Why it exists</a>
         <a class="nav-link--desktop" href="support.html" aria-current="page">Support</a>
       </div>
-      <a class="nav-cta" href="/#availability" data-app-store>Coming soon</a>
+      <a class="nav-cta" href="/#availability">Get the game</a>
     </nav>
   </header>
 
@@ -48,7 +48,7 @@
     <div class="callout">
       <p>The fastest way to reach us is email:
       <a href="mailto:support@bloodsugarninjaapp.com">support@bloodsugarninjaapp.com</a>.
-      Include your iOS version, app version, and what you expected to happen.
+      Include your iOS or Android version, app version, and what you expected to happen.
       Please do not send passwords, glucose history, or other sensitive health information.</p>
     </div>
 
@@ -61,10 +61,9 @@
       Dexcom username and password.</li>
       <li>The initial App Store release is planned for the United States.</li>
     </ul>
-    <p>Your credentials stay in the iOS Keychain on your device and are sent
-    only to Dexcom. See the <a href="privacy.html">privacy policy</a>.</p>
+    <p>The app sends your Dexcom credentials only to Dexcom. On iPhone it saves them in Keychain. On Android it encrypts them using Android Keystore. See the <a href="privacy.html">privacy policy</a>.</p>
 
-    <h2>Connecting FreeStyle Libre</h2>
+    <h2>Connecting FreeStyle Libre on iPhone</h2>
     <p>Use the <strong>FreeStyle Libre</strong> tab during setup or in Settings. Sign in with your LibreLinkUp follower email and password, then explicitly choose the shared connection for your own sensor. In the official LibreLinkUp app, first accept its sharing invitation and complete email verification or any required consent.</p>
     <p>Credentials are stored in a separate iOS Keychain entry and sent directly to Abbott over HTTPS. If the selected connection disappears, reconnect and choose it again. The app will not choose a different person’s sensor automatically.</p>
     <h2>Use demo mode without a CGM</h2>
@@ -78,16 +77,16 @@
     <h2>Units</h2>
     <p>Both mg/dL and mmol/L are supported — switch any time in Settings.</p>
 
-    <h2>Optional sign-in and belt backup</h2>
+    <h2>Optional sign-in and belt backup on iPhone</h2>
     <p>You can play without an Apple or Google account. Optional sign-in and a separate backup consent let you save belt progress to your account and restore it on another device. Glucose readings, guesses, symptoms and Insights history stay on this phone. Signing in alone does not enable backup.</p>
     <p>Settings shows your backup status. If backup pauses, your progress remains local; return with an internet connection to retry. Signing out returns to guest belt progress. The phone’s real glucose and guess journal stays visible across signed-in accounts, so use care when sharing a phone.</p>
-    <h2>Deleting an account and cloud belt progress</h2>
+    <h2>Deleting an account and cloud belt progress on iPhone</h2>
     <p>In Settings, choose <strong>Delete account</strong>, confirm <strong>Delete account and belt progress</strong>, and reauthenticate with the same Apple or Google identity. This removes the account and its cloud and local belt progress. It retains this phone’s glucose and guess journal. If deletion is interrupted, follow the retry message in Settings; signing out does not delete the cloud backup.</p>
     <h2>Disconnecting a sensor and removing local history</h2>
     <p>Choose <strong>Disconnect Account</strong> in Settings to remove the selected Dexcom or LibreLinkUp credentials and return to demo mode. Disconnecting does not erase saved guesses. Deleting the app removes its local database, but offloading it does not, and deleting an app alone may leave Keychain entries. The app marks its glucose and guess database as excluded from system backups; preferences may still be backed up. Manage existing backups from earlier versions through Apple’s settings. See the <a href="privacy.html">privacy policy</a> for optional analytics and deletion requests.</p>
 
     <h2>Requirements</h2>
-    <p>iPhone running iOS 17 or later.</p>
+    <p>iOS 17 or later, or Android 8.0 or later. Both support Demo Mode and Dexcom Share. LibreLinkUp, account backup and practice reminders are available on iPhone only.</p>
 
     <div class="callout callout--rose">
       <p>Blood Sugar Ninja is for play and reflection. Never make
@@ -103,7 +102,7 @@
     </div>
   </footer>
 
-  <script src="script.js?v=20261203"></script>
+  <script src="script.js?v=afterglow"></script>
   <script src="website-analytics.js?v=20261024" defer></script>
 </body>
 </html>
